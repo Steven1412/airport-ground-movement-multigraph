@@ -1,0 +1,15 @@
+{
+  "train_size": 2884,
+  "test_size": 722,
+  "train_sample_range": [
+    0,
+    2883
+  ],
+  "test_sample_range": [
+    2884,
+    3605
+  ],
+  "split_method": "sequential",
+  "split_ratio": 0.8,
+  "test_aircraft_start_idx": 2884
+}

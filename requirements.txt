@@ -1,0 +1,9 @@
+# Versions used for the bit-identical reproduction of the main comparison (Linux, Python 3.11.16, CPU only).
+# The package was also run with Python 3.14 on Windows (torch 2.14.0, numpy 2.5.1, scipy 1.18.0, pandas 3.0.5).
+torch==2.14.0
+torch_geometric==2.8.0.post1
+numpy==2.4.6
+networkx==3.6.1
+scipy==1.17.1
+pandas==3.0.6
+reportlab==5.0.1

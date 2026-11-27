@@ -1,0 +1,49 @@
+~/envs/taxi/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+=== BC 模仿学习: 老师=NAMOA*精确解 (device=cpu, emb32, alpha0.7, 剖面=mc2, 成本模型=对齐NAMOA*) ===
+  图张量: 1309 节点 / 2982 有向边
+  缓存 runs/fgrt_cache/full/w900_1000_0.8.pkl: 1410 条
+  缓存 runs/fgrt_cache/full/w900_1000_1.3.pkl: 2315 条
+  缓存 runs/fgrt_cache/full/w900_1000_1.pkl: 1785 条
+  缓存 runs/fgrt_cache/full/w900_1400_0.8.pkl: 1290 条
+  缓存 runs/fgrt_cache/full/w900_1400_1.3.pkl: 2158 条
+  缓存 runs/fgrt_cache/full/w900_1400_1.pkl: 1651 条
+  缓存 runs/fgrt_cache/full/w900_1600_0.8.pkl: 1461 条
+  缓存 runs/fgrt_cache/full/w900_1600_1.3.pkl: 2314 条
+  缓存 runs/fgrt_cache/full/w900_1600_1.pkl: 1758 条
+  缓存 runs/fgrt_cache/full/w900_1800_0.8.pkl: 1371 条
+  缓存 runs/fgrt_cache/full/w900_1800_1.3.pkl: 2231 条
+  缓存 runs/fgrt_cache/full/w900_1800_1.pkl: 1735 条
+  缓存 runs/fgrt_cache/full/w900_2000_0.8.pkl: 1479 条
+  缓存 runs/fgrt_cache/full/w900_2000_1.3.pkl: 2406 条
+  缓存 runs/fgrt_cache/full/w900_2000_1.pkl: 1838 条
+  缓存 runs/fgrt_cache/full/w900_200_0.8.pkl: 1546 条
+  缓存 runs/fgrt_cache/full/w900_200_1.3.pkl: 2586 条
+  缓存 runs/fgrt_cache/full/w900_200_1.pkl: 1949 条
+  缓存 runs/fgrt_cache/full/w900_2600_0.8.pkl: 1475 条
+  缓存 runs/fgrt_cache/full/w900_2600_1.3.pkl: 2396 条
+  缓存 runs/fgrt_cache/full/w900_2600_1.pkl: 1815 条
+  缓存 runs/fgrt_cache/full/w900_800_0.8.pkl: 1310 条
+  缓存 runs/fgrt_cache/full/w900_800_1.3.pkl: 2218 条
+  缓存 runs/fgrt_cache/full/w900_800_1.pkl: 1684 条
+  拼好 24 份缓存 -> 44181 条监督样本(候选特征 11 维)
+  训练 39763 / 验证 4418
+
+  已从 runs/fgrt_full_models/ind_w1000.pth 热启动(在 RL 策略基础上做模仿微调)
+  训练前: val损失 0.3364  段命中  96.9%  剖面命中  95.4%
+~/hkg/新写的脚本/MARL复现/bc_imitate.py:344: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss)
+  ep   1/20: 训练损失 0.3325  val损失 0.3248  段命中  97.5%  剖面命中  96.0%  <- 存
+  ep   2/20: 训练损失 0.3227  val损失 0.3233  段命中  97.2%  剖面命中  95.8%  <- 存
+  ep   3/20: 训练损失 0.3203  val损失 0.3237  段命中  97.4%  剖面命中  95.9%
+  ep   4/20: 训练损失 0.3190  val损失 0.3191  段命中  97.7%  剖面命中  96.3%  <- 存
+  ep   5/20: 训练损失 0.3168  val损失 0.3063  段命中  97.8%  剖面命中  96.3%  <- 存
+  ep   6/20: 训练损失 0.3151  val损失 0.3198  段命中  97.4%  剖面命中  96.0%
+  ep   7/20: 训练损失 0.3121  val损失 0.3150  段命中  97.6%  剖面命中  96.1%
+  早停: val 损失连续 2 轮没降, 停在第 7 轮(最好 0.3063)
+
+模仿学习完成 -> runs/exp2_tl/models/dn_w900.pth (按 val 损失最优保存)
+下一步 1) 直接评估: python3 MARL复现/gat_eval.py --model runs/exp2_tl/models/dn_w900.pth --bootstrap 12 --seq_mlp seg_rl_policy_1020.pth
+下一步 2) RL 微调 : python3 MARL复现/segment_rl_gat.py --init runs/exp2_tl/models/dn_w900.pth --episodes 4000 --lr_p 1e-4 --out seg_rl_gat_bcrl.pth
+读法: 段命中率 = 策略 argmax 和 NAMOA* 选同一条段的比例; 它涨上去 = 策略真学到了最优路由的模式。

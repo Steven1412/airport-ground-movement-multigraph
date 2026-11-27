@@ -1,0 +1,33 @@
+# flight data (not public; see README, Data)
+data/dbase_hkg2_hold_medium.txt
+data/dbase_hkg_breakaway_heavy.txt
+data/dbase_hkg_breakaway_medium.txt
+data/dbase_hkg_hold_heavy.txt
+data/dbase_pek_heavy.txt
+data/dbase_pek_medium.txt
+data/heur_hkg.csv
+HKG_Aircraft_ICAO_Fixed_Time.txt
+hkg_sandi_complete_with_icao.csv
+sandi_aircraft_paths_3666.json
+snapshot_all_aircrafts_FIXED.csv
+data/HKG_allFlights_GM.txt
+sandi_graph_dataset_3666*.pt
+runs/tsp_*/*
+runs/dsp_*/*
+runs/vsp_*/*
+runs/stgtp_w*_edges.csv
+
+# outputs and caches
+runs/repro_*
+runs/tlfg_*/
+runs/fgm1_*/
+runs/tlm1_*/
+runs/rdm1_*/
+runs/fgrt_full_ord/
+runs/wang5_ndp/
+runs/exp2_marl_*/
+runs/exp3_marl_w500/
+runs/exp2_greedy_*/
+runs/exp3_greedy_w500/
+__pycache__/
+*.pyc

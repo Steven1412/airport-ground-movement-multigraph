@@ -1,0 +1,80 @@
+~/envs/taxi/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+=== BC 模仿学习: 老师=NAMOA*精确解 (device=cpu, emb32, alpha0.7, 剖面=mc2, 成本模型=对齐NAMOA*) ===
+  图张量: 1309 节点 / 2982 有向边
+  缓存 runs/fgrt_cache/full/w200_1000_0.8.pkl: 1388 条
+  缓存 runs/fgrt_cache/full/w200_1000_1.pkl: 1768 条
+  缓存 runs/fgrt_cache/full/w200_1000_1.3.pkl: 2290 条
+  缓存 runs/fgrt_cache/full/w200_1400_0.8.pkl: 1256 条
+  缓存 runs/fgrt_cache/full/w200_1400_1.pkl: 1619 条
+  缓存 runs/fgrt_cache/full/w200_1400_1.3.pkl: 2129 条
+  缓存 runs/fgrt_cache/full/w200_1600_0.8.pkl: 1451 条
+  缓存 runs/fgrt_cache/full/w200_1600_1.pkl: 1740 条
+  缓存 runs/fgrt_cache/full/w200_1600_1.3.pkl: 2294 条
+  缓存 runs/fgrt_cache/full/w200_1800_0.8.pkl: 1355 条
+  缓存 runs/fgrt_cache/full/w200_1800_1.pkl: 1715 条
+  缓存 runs/fgrt_cache/full/w200_1800_1.3.pkl: 2208 条
+  缓存 runs/fgrt_cache/full/w200_2000_0.8.pkl: 1451 条
+  缓存 runs/fgrt_cache/full/w200_2000_1.pkl: 1800 条
+  缓存 runs/fgrt_cache/full/w200_2000_1.3.pkl: 2361 条
+  缓存 runs/fgrt_cache/full/w200_200_0.8.pkl: 1505 条
+  缓存 runs/fgrt_cache/full/w200_200_1.pkl: 1910 条
+  缓存 runs/fgrt_cache/full/w200_200_1.3.pkl: 2547 条
+  缓存 runs/fgrt_cache/full/w200_2600_0.8.pkl: 1440 条
+  缓存 runs/fgrt_cache/full/w200_2600_1.pkl: 1780 条
+  缓存 runs/fgrt_cache/full/w200_2600_1.3.pkl: 2359 条
+  缓存 runs/fgrt_cache/full/w200_800_0.8.pkl: 1283 条
+  缓存 runs/fgrt_cache/full/w200_800_1.pkl: 1651 条
+  缓存 runs/fgrt_cache/full/w200_800_1.3.pkl: 2190 条
+  拼好 24 份缓存 -> 43490 条监督样本(候选特征 11 维)
+  训练 39141 / 验证 4349
+
+  训练前: val损失 1.9987  段命中  38.6%  剖面命中  37.9%
+~/hkg/新写的脚本/MARL复现/bc_imitate.py:325: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tot += float(loss)
+  ep   1/100: 训练损失 1.0328  val损失 0.6708  段命中  92.3%  剖面命中  90.9%  <- 存
+  ep   2/100: 训练损失 0.5686  val损失 0.5786  段命中  93.9%  剖面命中  92.6%  <- 存
+  ep   3/100: 训练损失 0.5041  val损失 0.5219  段命中  94.1%  剖面命中  92.8%  <- 存
+  ep   4/100: 训练损失 0.4688  val损失 0.5005  段命中  94.9%  剖面命中  93.6%  <- 存
+  ep   5/100: 训练损失 0.4459  val损失 0.4648  段命中  95.6%  剖面命中  94.3%  <- 存
+  ep   6/100: 训练损失 0.4268  val损失 0.4465  段命中  96.0%  剖面命中  94.7%  <- 存
+  ep   7/100: 训练损失 0.4176  val损失 0.4360  段命中  95.6%  剖面命中  94.3%  <- 存
+  ep   8/100: 训练损失 0.4058  val损失 0.4225  段命中  95.7%  剖面命中  94.4%  <- 存
+  ep   9/100: 训练损失 0.4003  val损失 0.4401  段命中  95.7%  剖面命中  94.4%
+  ep  10/100: 训练损失 0.3946  val损失 0.4702  段命中  94.0%  剖面命中  92.7%
+  ep  11/100: 训练损失 0.3890  val损失 0.4020  段命中  95.7%  剖面命中  94.3%  <- 存
+  ep  12/100: 训练损失 0.3822  val损失 0.4116  段命中  95.8%  剖面命中  94.4%
+  ep  13/100: 训练损失 0.3780  val损失 0.4182  段命中  95.4%  剖面命中  94.0%
+  ep  14/100: 训练损失 0.3750  val损失 0.3878  段命中  96.2%  剖面命中  94.8%  <- 存
+  ep  15/100: 训练损失 0.3694  val损失 0.3944  段命中  96.2%  剖面命中  94.8%
+  ep  16/100: 训练损失 0.3656  val损失 0.3860  段命中  96.2%  剖面命中  94.9%  <- 存
+  ep  17/100: 训练损失 0.3676  val损失 0.4182  段命中  95.7%  剖面命中  94.3%
+  ep  18/100: 训练损失 0.3607  val损失 0.4304  段命中  96.3%  剖面命中  94.9%
+  ep  19/100: 训练损失 0.3595  val损失 0.3793  段命中  96.3%  剖面命中  95.0%  <- 存
+  ep  20/100: 训练损失 0.3558  val损失 0.3866  段命中  96.4%  剖面命中  95.0%
+  ep  21/100: 训练损失 0.3543  val损失 0.3749  段命中  96.7%  剖面命中  95.4%  <- 存
+  ep  22/100: 训练损失 0.3505  val损失 0.3724  段命中  96.7%  剖面命中  95.3%  <- 存
+  ep  23/100: 训练损失 0.3483  val损失 0.3705  段命中  96.5%  剖面命中  95.2%  <- 存
+  ep  24/100: 训练损失 0.3416  val损失 0.3610  段命中  96.5%  剖面命中  95.2%  <- 存
+  ep  25/100: 训练损失 0.3430  val损失 0.3631  段命中  96.5%  剖面命中  95.1%
+  ep  26/100: 训练损失 0.3387  val损失 0.3539  段命中  96.8%  剖面命中  95.4%  <- 存
+  ep  27/100: 训练损失 0.3376  val损失 0.3686  段命中  97.0%  剖面命中  95.6%
+  ep  28/100: 训练损失 0.3350  val损失 0.3762  段命中  96.6%  剖面命中  95.3%
+  ep  29/100: 训练损失 0.3362  val损失 0.3522  段命中  96.6%  剖面命中  95.2%  <- 存
+  ep  30/100: 训练损失 0.3331  val损失 0.3646  段命中  96.8%  剖面命中  95.4%
+  ep  31/100: 训练损失 0.3259  val损失 0.3556  段命中  96.7%  剖面命中  95.4%
+  ep  32/100: 训练损失 0.3275  val损失 0.3587  段命中  96.7%  剖面命中  95.3%
+  ep  33/100: 训练损失 0.3276  val损失 0.3415  段命中  96.6%  剖面命中  95.3%  <- 存
+  ep  34/100: 训练损失 0.3248  val损失 0.3293  段命中  97.1%  剖面命中  95.7%  <- 存
+  ep  35/100: 训练损失 0.3238  val损失 0.3770  段命中  96.1%  剖面命中  94.7%
+  ep  36/100: 训练损失 0.3222  val损失 0.3350  段命中  97.0%  剖面命中  95.7%
+  ep  37/100: 训练损失 0.3204  val损失 0.3470  段命中  96.8%  剖面命中  95.4%
+  ep  38/100: 训练损失 0.3193  val损失 0.3583  段命中  96.3%  剖面命中  94.9%
+  ep  39/100: 训练损失 0.3170  val损失 0.3551  段命中  96.8%  剖面命中  95.4%
+  早停: val 损失连续 5 轮没降, 停在第 39 轮(最好 0.3293)
+
+模仿学习完成 -> runs/fgrt_full_models/ind_w200.pth (按 val 损失最优保存)
+下一步 1) 直接评估: python3 MARL复现/gat_eval.py --model runs/fgrt_full_models/ind_w200.pth --bootstrap 12 --seq_mlp seg_rl_policy_1020.pth
+下一步 2) RL 微调 : python3 MARL复现/segment_rl_gat.py --init runs/fgrt_full_models/ind_w200.pth --episodes 4000 --lr_p 1e-4 --out seg_rl_gat_bcrl.pth
+读法: 段命中率 = 策略 argmax 和 NAMOA* 选同一条段的比例; 它涨上去 = 策略真学到了最优路由的模式。
